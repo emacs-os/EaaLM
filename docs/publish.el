@@ -172,8 +172,7 @@ chapter is a card with its name on a line of its own."
      (format "<a href=\"%s/blob/master/docs/%s.org\">This page in Org</a> &middot; "
              eaalm-site-source page)
      (format "<a href=\"%s\">EaaLM on GitHub</a> &middot; " eaalm-site-source)
-     "<a href=\"https://github.com/emacs-os\">emacs-os</a> &middot; "
-     "<a href=\"https://github.com/sponsors/a-schaefers\">Sponsor</a>"
+     "<a href=\"https://github.com/emacs-os\">emacs-os</a>"
      "</p></footer>")))
 
 ;;;; What a shared link shows

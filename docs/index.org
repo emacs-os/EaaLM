@@ -13,7 +13,6 @@
     <p class="hero-actions">
       <a class="button primary" href="./quick-start.org">Quick start</a>
       <a class="button" href="https://github.com/emacs-os/EaaLM">GitHub</a>
-      <a class="button sponsor" href="https://github.com/sponsors/a-schaefers">Sponsor</a>
     </p>
   </div>
 </header>
@@ -25,8 +24,6 @@
 
 EaaLM (Emacs as a Lisp Machine) is an open-source, AI-native computing
 environment for humans and artificial intelligence to inhabit together.
-
-[[https://github.com/sponsors/a-schaefers][https://img.shields.io/badge/Sponsor%20me-on%20GitHub-ea4aaa.svg?style=for-the-badge&logo=githubsponsors&logoColor=white]]
 
 [[https://github.com/emacs-os/EaaLM][https://img.shields.io/badge/Made%20with-Emacs%20as%20a%20Lisp%20machine-7f5ab6.svg?style=flat-square&logo=gnuemacs&logoColor=white]]
 [[https://www.gnu.org/software/emacs/][https://img.shields.io/badge/Supports-Emacs%2031-7f5ab6.svg?style=flat-square&logo=gnuemacs&logoColor=white]]
