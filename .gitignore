@@ -17,4 +17,7 @@
 !profiles/
 !tests/
 !.github/
+!.claude/
+.claude/*
+!.claude/rules/
 !user-defaults.el
