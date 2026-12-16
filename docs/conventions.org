@@ -2,9 +2,8 @@
 #+DESCRIPTION: How EaaLM's code and manual are written: the GNU coding standards, naming, key bindings, docstrings, comments and the documentation.
 #+STARTUP: overview
 
-All code in EaaLM follows the [[https://www.gnu.org/prep/standards/][GNU Coding Standards]] and Emacs Lisp's
-[[https://www.gnu.org/software/emacs/manual/html_node/elisp/Tips.html][Tips and Conventions]]. Where EaaLM does something different from a
-package, this page says so.
+EaaLM's code follows the [[https://www.gnu.org/prep/standards/][GNU Coding Standards]] and Emacs Lisp's
+[[https://www.gnu.org/software/emacs/manual/html_node/elisp/Tips.html][Tips and Conventions]].
 
 * Table of Contents                                       :TOC_4_gh:noexport:
 - [[#code-guidelines][Code guidelines]]
@@ -43,7 +42,7 @@ package, this page says so.
 - A language's house style is a function named =eaalm-MODE-style=. Its
   indent options have "indent" in their names. ~F6~ finds both by these
   names. The house style is off until the user turns it on, but every
-  language gets both anyway.
+  language has both.
 - Don't use =*earmuffs*= around names.
 
 ** Code style
@@ -107,18 +106,19 @@ package, this page says so.
 ** Reserved prefixes
 | Keys                                     | Belong to                                            |
 |------------------------------------------+------------------------------------------------------|
-| ~C-c~ and a letter                       | the user: the modules may bind them, libraries never |
-| ~F5~ to ~F9~                             | the user: the modules may bind them, libraries never |
+| ~C-c~ and a letter                       | the user (modules may bind them, libraries never)    |
+| ~F5~ to ~F9~                             | the user (modules may bind them, libraries never)    |
 | ~C-c~ and a control character or a digit | major modes                                          |
 | ~C-c~ and ~{~ ~}~ ~<~ ~>~ ~:~ ~;~        | major modes                                          |
 | ~C-c~ and other punctuation              | minor modes                                          |
 
 Never bind ~C-h~ after a prefix, because ~C-h~ there lists the prefix's
-keys. Never bind a sequence that ends in ~ESC~ or ~C-g~. The one deliberate
+keys. Never bind a sequence that ends in ~ESC~ or ~C-g~. The one
 exception is crux's ~C-g~, in =user-defaults.el=.
 
 ** Function key meanings
-[[./first-week.org#the-function-keys][The function keys]] mean the same in every buffer.
+[[./first-week.org#the-function-keys][The function keys]] mean the same in every buffer, except ~F5~ in
+Godot's buffers.
 
 When a mode binds one of them to something else, EaaLM gives the key back
 its usual meaning. For example, the Godot module takes ~F6~, ~F7~ and ~F9~
@@ -190,8 +190,8 @@ read in three places. GitHub shows the pages, CI turns them into the
 website, and ~F1~ opens them in Emacs. A commit that adds or changes a
 feature or a key changes the manual in the same commit.
 
-Write the manual in plain sentences. =CLAUDE.md= has the full rules, under
-"Plain sentences". This is the short version:
+Write the manual in plain sentences, in the present tense. The full rules
+are under "Plain sentences" in =CLAUDE.md=:
 
 - Write whole sentences, each with a subject and a verb.
 - Give each sentence one idea. If a sentence needs a second comma, a colon
@@ -207,8 +207,6 @@ An example of the difference:
 | Bad                                       | Good                                                          |
 |-------------------------------------------+---------------------------------------------------------------|
 | The doctor: what is missing, and the fix. | The doctor lists what is missing. It also says how to fix it. |
-
-The rest of this section says where things go and how to mark them up.
 
 - *Where things go.* A key goes in its section of the
   [[./documentation.org][Documentation]]. A module goes in [[./modules.org][Modules]]. A rule goes in this chapter.
@@ -236,8 +234,8 @@ The rest of this section says where things go and how to mark them up.
   dropped, as GitHub makes it. To another page, write
   =[[./page.org#heading-name][Heading name]]=, or =[[./page.org][Page]]= for
   its top. GitHub, the website and Emacs (=eaalm-manual=) all follow these
-  two forms. Don't use any other form: Org's own =file:page.org::*Heading=
-  does not work on GitHub.
+  two forms. Org's own =file:page.org::*Heading= does not work on GitHub,
+  so use only these two.
 - *Pictures* stay in =images/=. A page shows one as
   =[[file:../images/NAME]]=. Nobody edits the originals. The website frames
   and crops them in =docs/site.css=.
@@ -253,5 +251,4 @@ The rest of this section says where things go and how to mark them up.
   Write one or two plain sentences about what the page holds. The card,
   =cards/PAGE.jpg=, is made with ImageMagick from the page's artwork (named
   in =eaalm-site-pages=), in the site's colors and type.
-- *Style.* Use plain words, short sentences and the present tense. Say what
-  a thing does, then why. Write for someone who has never seen it.
+- *Style.* Say what a thing does, then why.

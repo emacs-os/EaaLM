@@ -63,7 +63,7 @@ together.
 | [[#mail-with-wanderlust-contrib][=init-mail-wanderlust=]] | Mail in folders and threads (Wanderlust)                                |
 | [[#mail-with-notmuch-contrib][=init-mail-notmuch=]]    | Mail on your disk, found by searching (notmuch)                         |
 | [[#mail-with-gnus-contrib][=init-mail-gnus=]]       | Mail and newsgroups with Gnus, which is part of Emacs                   |
-| [[#passwords-contrib][=init-passwords=]]       | Passwords from pass, the standard Unix password manager                 |
+| [[#passwords-contrib][=init-passwords=]]       | Passwords from pass                                                     |
 | [[#sandbox-contrib][=init-sandbox=]]         | Sandboxed copies of Emacs for agents, and a review of their mail drafts |
 
 * Table of Contents                                       :TOC_4_gh:noexport:
@@ -140,7 +140,7 @@ Features:
 
 ~q~ leaves the agenda and puts your windows back.
 
-With Evil, Org files have Vim keys too, from evil-org: see [[./vim-users.org#evil-and-its-extras][Evil and its extras]].
+With Evil, Org files have Vim keys too, from evil-org, as [[./vim-users.org#evil-and-its-extras][Evil and its extras]] says.
 
 A code block asks before it runs, unless its file is in =trusted-content=
 (see [[./documentation.org#trusted-content][Trusted content]]). Exporting a file asks everywhere. Org reads a
@@ -188,7 +188,7 @@ Features:
 Type keywords with commas between them. To give no keyword, press ~M-RET~,
 because ~RET~ takes the first keyword on the list.
 
-You need nothing more than EaaLM itself.
+You need nothing more.
 
 Your notes go in =~/Documents/notes/=, which is made with the first note. To
 keep them elsewhere, or to write Markdown, set this in the personal file:
@@ -420,7 +420,7 @@ You need nothing more.
 Add =init-actions= to =boot-enabled-modules= to act on whatever is at point.
 Press ~C-.~ on a file name, a link, a symbol or a line in the completion box,
 and choose what to do with it. You can also search a whole project and edit
-the results right in the list.
+the results in the list.
 
 Features:
 - [[https://github.com/oantolin/embark][Embark]] shows a menu that fits the thing you are on.
@@ -450,8 +450,8 @@ as in =(keymap-global-set "C-c o" #'embark-act)=.
 [[file:../contrib/init-format.el][contrib/init-format.el]]
 
 Add =init-format= to =boot-enabled-modules= to have each language's formatter
-tidy a file when you save it. It works with Prettier, ruff, rustfmt, gofmt,
-shfmt and many more. You don't wait for it, and you stay where you are in
+tidy a file when you save it. apheleia runs Prettier, ruff, rustfmt, gofmt,
+shfmt and other formatters. You don't wait for it, and you stay where you are in
 the file.
 
 Features:
@@ -493,8 +493,8 @@ language):
 [[file:../contrib/init-direnv.el][contrib/init-direnv.el]]
 
 Add =init-direnv= to =boot-enabled-modules= to give a project with an
-=.envrc= file its own PATH and variables in Emacs. They apply in that
-project's buffers and nowhere else.
+=.envrc= file its own PATH and variables in Emacs. They apply only in that
+project's buffers.
 
 Features:
 - [[https://github.com/purcell/envrc][envrc]] asks [[https://direnv.net][direnv]] for the environment when you open the first file
@@ -584,8 +584,7 @@ Features:
 - The files in a container open like any others, through TRAMP, which is
   built in. The copies that Emacs saves as you type go to a directory only
   you can read, not to =/tmp=.
-- Dockerfiles are indented as people write them by hand. Instructions
-  start at column 0, and a line continued with =\= is 4 columns in. The
+- In Dockerfiles, instructions start at column 0, and a line continued with =\= is 4 columns in. The
   arguments of a continued =&&= command are 8 columns in.
 - In Dockerfiles, =docker-langserver= starts when it is on your PATH, in
   [[./documentation.org#trusted-content][trusted content]]. Without this module, Emacs still opens a Dockerfile in
@@ -649,7 +648,7 @@ Here is a file for an API:
 | ~C-c C-r C-k~ | Close all answers                                           |
 
 With ~C-u~ first, the first two keys show you the request before it goes.
-The keys work in every Org buffer. There, ~C-c C-r~ used to be
+The keys work in every Org buffer, where they take ~C-c C-r~ from
 =M-x org-fold-reveal=.
 
 Text between ={{= and =}}= is Lisp, and it runs when you send. In a file
@@ -749,8 +748,8 @@ and manual in your playbooks and roles.
 Features:
 - Ansible's files stay YAML. In an Ansible project, the Ansible language
   server replaces the YAML one, so a file never has two servers. A project
-  counts as Ansible's when it has an =ansible.cfg=, a =roles= directory or a
-  similar file.
+  counts as Ansible's when it has an =ansible.cfg=, a =.ansible-lint=, a
+  =galaxy.yml=, a =roles= directory or a =tasks/main.yml=.
 
 | Key         | What it does                                          |
 |-------------+-------------------------------------------------------|
@@ -771,7 +770,7 @@ after a machine: its services, its web server and its chores. Each file
 opens in its own mode, with its language server when you have one.
 
 Features:
-- systemd units, drop-ins and Podman's quadlets open in a small mode of
+- systemd units, drop-ins and Podman's quadlets open in a mode of
   their own.
 - nginx's configuration opens in [[https://github.com/ajc/nginx-mode][nginx-mode]].
 - justfiles open in [[https://github.com/leon-barrett/just-mode.el][just-mode]]. Recipes are 4 columns in, as =just --fmt=
@@ -952,7 +951,7 @@ language servers are optional. They are =zls=, =nimlangserver=, =asm-lsp=
 [[file:../contrib/init-mobile.el][contrib/init-mobile.el]]
 
 Add =init-mobile= to =boot-enabled-modules= to write Kotlin, Swift and Dart,
-for phone apps and anything else. A Flutter app runs inside Emacs and takes
+for phone apps. A Flutter app runs inside Emacs and takes
 your changes while it runs.
 
 Features:
@@ -990,8 +989,7 @@ Add =init-godot= to =boot-enabled-modules= to write GDScript for the [[https://g
 game engine, and to run and debug your game from Emacs. GDScript is
 indented as the Godot editor writes it.
 
-GDScript used to be part of EaaLM's core. Without this module, =.gd= files
-open as plain text.
+Without this module, =.gd= files open as plain text.
 
 Features:
 - =.gd= files open in [[https://github.com/godotengine/emacs-gdscript-mode][gdscript-mode]], on tree-sitter. They use tabs, as the
@@ -1019,12 +1017,12 @@ Nothing goes in the personal file.
 [[file:../contrib/init-reading.el][contrib/init-reading.el]]
 
 Add =init-reading= to =boot-enabled-modules= to read PDFs and EPUB books in
-Emacs. Open the file, and it is there.
+Emacs.
 
 Features:
 - PDFs open in DocView, which is built in and works at once.
-- If you want more, use [[https://github.com/vedang/pdf-tools][pdf-tools]]. It is sharp at any size, and has an
-  outline, text to copy, links and highlights. Run =M-x pdf-tools-install=
+- If you want more, use [[https://github.com/vedang/pdf-tools][pdf-tools]]. It has an outline, text to copy, links
+  and highlights. Run =M-x pdf-tools-install=
   once to compile its small program. From then on, PDFs open in pdf-tools.
   Nothing is compiled before you ask.
 - EPUB books open in [[https://depp.brause.cc/nov.el/][nov]], which remembers your place. A book's own
@@ -1133,8 +1131,7 @@ password vault.
 [[file:../contrib/init-mail-wanderlust.el][contrib/init-mail-wanderlust.el]]
 
 Answer /Wanderlust/ to the mail question (=M-x eaalm-setup=, then /Mail/) to
-read and write mail in folders and threads with [[https://github.com/wanderlust/wanderlust][Wanderlust]], as in most mail
-programs. You don't add this module to =boot-enabled-modules= yourself.
+read and write mail in folders and threads with [[https://github.com/wanderlust/wanderlust][Wanderlust]]. You don't add this module to =boot-enabled-modules= yourself.
 Wanderlust is also the mail program until you answer the question. Another
 answer leaves it out, and then Wanderlust is not installed.
 
@@ -1176,8 +1173,8 @@ Your account goes in =~/.wl=, Wanderlust's own init file (see
 [[file:../contrib/init-mail-notmuch.el][contrib/init-mail-notmuch.el]]
 
 Answer /notmuch/ to the mail question (=M-x eaalm-setup=, then /Mail/), or add
-=init-mail-notmuch= to =boot-enabled-modules=, to keep all your mail on your
-own disk and find any of it by searching. [[https://notmuchmail.org][notmuch]] sorts mail with tags
+=init-mail-notmuch= to =boot-enabled-modules=. notmuch keeps all your mail on
+your own disk and finds any of it by searching. [[https://notmuchmail.org][notmuch]] sorts mail with tags
 instead of folders.
 
 Features:
@@ -1277,7 +1274,7 @@ accounts, there or in =~/.gnus.el=. The passwords go in [[./documentation.org#pa
 [[file:../contrib/init-passwords.el][contrib/init-passwords.el]]
 
 Add =init-passwords= to =boot-enabled-modules= to keep your passwords in
-[[https://www.passwordstore.org][pass]], the standard Unix password manager, and copy them with a key. Mail,
+[[https://www.passwordstore.org][pass]] and copy them with a key. Mail,
 IRC and anything else that asks Emacs for a password finds them too.
 
 Features:
@@ -1355,7 +1352,7 @@ that only this profile uses (Xwayland). So the sandbox sees nothing of your
 desktop. It shares no clipboard with you in either direction, and it sees
 none of your windows. This needs Linux on a Wayland desktop. Peek and show
 still show the profile's terminal, which is then nearly empty, because the
-window is the view.
+profile draws in its graphical window.
 
 *A sandboxed Emacs for mail.* The =mail= profile is the other way round. It
 holds your mail and has no network at all. It reads your mail with notmuch,
@@ -1399,14 +1396,13 @@ Features of the review:
 - The recipients come first, one per line, To, Cc and Bcc alike. An address
   you have never sent a reviewed draft to is marked =NEW=.
 - The draft's text stands behind a gutter (=|=). So a line in the draft that
-  looks like part of the screen, such as "end of the draft", is clearly the
+  looks like part of the screen, such as "end of the draft", is the
   draft's. A character that leaves no trace on the screen is shown by its
   code. Blanks at the end of a line are shown by their number.
-- Each draft is treated as hostile, because the agent that wrote it may
-  have been turned by a mail it read. The review moves a draft out of the
-  outbox before it looks at it. The draft goes into a holding directory
-  that is marked so that no sandbox is ever given it. Only a plain file is
-  opened, and it is read as bytes, never visited.
+- The review moves a draft out of the outbox before it looks at it, into a
+  holding directory marked so that no sandbox is ever given it.
+  [[./security.org#nothing-is-sent-without-your-yes][Nothing is sent without your yes]] says why. Only a plain file is opened,
+  and it is read as bytes, never visited.
 - A file whose name starts with a dot is a draft still being written. It
   stays in the outbox until it is complete.
 - What the review sends is a new message, built from the draft's
@@ -1450,18 +1446,21 @@ needs =pasta=, from the passt package. The mail profile needs =notmuch= and
 =Xwayland=. The review itself needs nothing.
 
 *On a Mac*, the sandbox is macOS's own, Seatbelt (=sandbox-exec=). =tmux=,
-=notmuch= and =mbsync= come from Homebrew. A Mac cannot show a folder under
-another name. So the mail profile's home holds links to your store and your
-outbox, and the sandbox's rules apply to the real folders. The store is
-read-only and the outbox is writable. The home is a real directory on disk.
-It is emptied at each start and removed when the profile stops. When you ask
-for a terminal window, it is Terminal.app, and
+=notmuch= and =mbsync= come from Homebrew.
+
+A Mac cannot show a folder under another name. So the mail profile's home
+holds links to your store and your outbox, and the sandbox's rules apply to
+the real folders. The store is read-only and the outbox is writable. The
+home is a real directory on disk, emptied at each start and removed when
+the profile stops.
+
+When you ask for a terminal window, it is Terminal.app, and
 =emacs-os-mcp-profile-terminal= can name another one. A graphical frame is
 not offered. The mail profile is tested on a Mac with Homebrew's =emacs=.
 
-Anything not yet proven on a Mac refuses to start and says why, rather than
-run with a weaker sandbox. For now that includes browse, because Seatbelt
-alone cannot keep it off your home network.
+On a Mac, anything not yet proven refuses to start and says why. The browse
+profile is refused, because Seatbelt alone cannot keep it off your home
+network.
 
 *Your settings.* The review sends mail the way your Emacs does, so set
 =send-mail-function= as for [[#mail-with-notmuch-contrib][notmuch]] and [[#mail-with-gnus-contrib][Gnus]]. For replies to keep their
@@ -1490,10 +1489,9 @@ Reply-To if answers should go somewhere else.
 The password is that account's line in [[./documentation.org#passwords-in-authinfo][authinfo]]. A draft cannot choose
 any of these, because its own From and Reply-To are dropped.
 
-*Drafts and Sent.* As in any mail program, a draft that waits for your yes
-is in the store's Drafts folder, and what you sent is in Sent. The review
-puts a draft into Drafts when it first sees it, as the message it would
-send. The draft leaves Drafts when you send or delete it. mbsync copies both
+*Drafts and Sent.* A draft that waits for your yes is in the store's Drafts
+folder, and what you sent is in Sent. The review puts a draft into Drafts
+when it first sees it, as the message it would send. The draft leaves Drafts when you send or delete it. mbsync copies both
 folders to the server at its next fetch. To keep them elsewhere, or nowhere
 (=nil=), set these:
 #+BEGIN_SRC emacs-lisp

@@ -1,5 +1,5 @@
 #+TITLE: Modules
-#+DESCRIPTION: What each of EaaLM's modules sets up: the look, completion, review, programming, mail and chat, the AI, and the optional Evil and leader keys.
+#+DESCRIPTION: What each of EaaLM's modules sets up: the look, completion, review, programming, mail and chat, the agent, and the optional Evil and leader keys.
 #+STARTUP: overview
 
 #+ATTR_HTML: :align left :width 320
@@ -22,7 +22,7 @@
   - [[#debuggers][Debuggers]]
   - [[#lisp-and-paredit][Lisp and paredit]]
 - [[#communication][Communication]]
-- [[#ai][AI]]
+- [[#the-agent][The agent]]
 - [[#evil-optional][Evil (optional)]]
 - [[#leader-optional][Leader (optional)]]
 - [[#the-user-file][The user file]]
@@ -30,23 +30,22 @@
 - [[#programs-it-uses][Programs it uses]]
 
 * Description
-This page describes each of EaaLM's core modules, in the order =init.el=
-loads them, and the libraries in =lib/=. Every core module loads unless you
+The core modules below are in the order =init.el= loads them, followed by
+the libraries in =lib/=. Every core module loads unless you
 turn it off. The optional ones are Evil and Leader below, and the
 [[./contrib-modules.org][contrib modules]]. To write a module of your own, see the
 [[./modules-tutorial.org][Modules tutorial]].
 
 A module is a file of plain =use-package= forms. Each package waits until it
 is needed, unless it must load at startup. To read a module, you only need to
-know Emacs and =use-package=. There is no layer system, no package list and
-no init function to name.
+know Emacs and =use-package=.
 
 * Core
 ** Defaults
 [[file:../modules/init-defaults.el][modules/init-defaults.el]]
 
-=init-defaults= gives Emacs better everyday settings, the global keys and the
-Emacs server. It starts with technomancy's better-defaults, then adds the
+=init-defaults= sets everyday settings, the global keys and the Emacs
+server. It starts with technomancy's better-defaults, then adds the
 built-in settings that better-defaults leaves out. It loads before Elpaca, so
 it uses only what is built in and =lib/=. Every module after it can override
 it.
@@ -90,8 +89,8 @@ Features:
   replaces it whole.
 - =:ensure t= installs a package through Elpaca.
   =:ensure (:host github :repo ...)= installs one from any git repository.
-- =elpaca-wait= runs at the end of init on purpose, so startup never races
-  against installation.
+- =elpaca-wait= runs at the end of init, so startup never races against
+  installation.
 
 ** Environment
 [[file:../modules/init-env.el][modules/init-env.el]]
@@ -118,7 +117,7 @@ Features:
   (=lib/themeit.el=).
 - The colors are [[https://github.com/protesilaos/ef-themes][ef-themes]]. ~F8~ switches between =ef-dream= and
   =ef-reverie=. Tree-sitter highlights as much as it can.
-- [[https://github.com/protesilaos/spacious-padding][spacious-padding]] gives the text room to breathe.
+- [[https://github.com/protesilaos/spacious-padding][spacious-padding]] adds space around the text.
 - Scrolling is smooth (=pixel-scroll-precision-mode=), and [[https://github.com/protesilaos/pulsar][pulsar]] flashes
   the line after a jump.
 - [[https://github.com/dgutov/diff-hl][diff-hl]] marks changed lines in the fringe and in Dired.
@@ -131,9 +130,8 @@ Features:
   frame ([[https://github.com/tumashu/vertico-posframe][vertico-posframe]]).
 - Org gets [[https://github.com/minad/org-modern][org-modern]], and [[https://github.com/snosov1/toc-org][toc-org]] keeps this manual's tables of
   contents.
-- What can wait loads a second after the frame is up, not on the way to it.
-  That is smooth scrolling, pulsar, the clock, which-func, marginalia and
-  the icons.
+- Smooth scrolling, pulsar, the clock, which-func, marginalia and the icons
+  load a second after the frame is up.
 
 * Completion
 [[file:../modules/init-completion.el][modules/init-completion.el]]
@@ -167,8 +165,7 @@ Features:
 ** Code in any language
 [[file:../modules/init-code.el][modules/init-code.el]]
 
-=init-code= sets up work on code in every language, with or without a
-language server.
+=init-code= sets up work on code, with or without a language server.
 
 Features:
 - Tree-sitter is built in, and every language that has a mode uses it.
@@ -181,11 +178,11 @@ Features:
 - Tags and ripgrep find definitions and references without a server. The
   tags come from =etags-regen-mode=, with Universal Ctags when it is
   installed.
-- ~C-c C-d m~ opens each language's manual. That is man pages, pydoc,
-  go doc, rustdoc or Lua's reference.
+- ~C-c C-d m~ opens the language's manual: man pages, pydoc, go doc,
+  rustdoc or Lua's reference.
 - GUD drives gdb, rust-gdb and pdb.
-- Code is saved clean, with no trailing whitespace outside strings. Scripts
-  are made executable.
+- Saving code strips trailing whitespace outside strings, and makes scripts
+  executable.
 
 ** Web languages
 [[file:../modules/init-web.el][modules/init-web.el]]
@@ -194,7 +191,7 @@ Features:
 Prettier writes them.
 
 Features:
-- They use 2 spaces, as Prettier does. Typing tests prove it.
+- They indent by 2 spaces. Typing tests check the indentation.
 - A line you type inside a bracket that is not yet closed is placed by
   bracket depth.
 - In YAML, ~RET~ goes a level in after a key that opens a block, and ~DEL~
@@ -253,7 +250,7 @@ Features:
 [[file:../modules/init-lisp.el][modules/init-lisp.el]]
 
 =init-lisp= sets up Common Lisp through SLIME, and structural editing with
-paredit. crux moved to [[#the-user-file][The user file]].
+paredit.
 
 Features:
 - [[https://github.com/slime/slime][SLIME]] runs sbcl. Its indentation works even without a running Lisp.
@@ -266,16 +263,16 @@ Features:
 =init-comms= sets up mail and IRC.
 
 Features:
-- It holds what every mail program shares. That is [[./documentation.org#your-mail-on-disk][your mail on disk]] and
+- The module holds what the mail programs share: [[./documentation.org#your-mail-on-disk][your mail on disk]] and
   fetching it, the unread count in the tab bar, ~C-c m~, and the questions
   before a mail goes out.
 - It asks the mail question (=M-x eaalm-setup=). Your answer turns on that
   mail program's contrib module: [[./contrib-modules.org#mail-with-wanderlust-contrib][Wanderlust]], [[./contrib-modules.org#mail-with-notmuch-contrib][notmuch]] or [[./contrib-modules.org#mail-with-gnus-contrib][Gnus]]. Until
-  you answer, it is Wanderlust. The answer /None/ turns on no module.
+  you answer, the Wanderlust module is on. The answer /None/ turns on no module.
 - rcirc handles IRC, and identifies you to NickServ with the password in
   =~/.authinfo=.
 
-* AI
+* The agent
 [[file:../modules/init-ai.el][modules/init-ai.el]]
 
 =init-ai= lets the agent work in this Emacs.
@@ -291,8 +288,7 @@ Features:
 * Evil (optional)
 [[file:../modules/init-evil.el][modules/init-evil.el]]
 
-=init-evil= gives you Vim keys, for those who come from Vim, Spacemacs or
-Doom. It is optional, and loads when you answer Evil to the keys question
+=init-evil= gives you Vim keys. It is optional, and loads when you answer Evil to the keys question
 (see [[./documentation.org#holy-or-evil][Holy or evil]]). [[./vim-users.org][Vim users]] lists its packages and keys.
 
 * Leader (optional)
@@ -331,9 +327,8 @@ The first three replace Emacs's own keys. To get those back, delete the
 crux form from your user file.
 
 * Libraries
-The libraries in =lib/= are small and local. They hold code rather than
-configuration, and the modules load them with =:load-path "lib"=. Each one
-keeps its own name prefix.
+The libraries in =lib/= are small and local. The modules load them with
+=:load-path "lib"=, and each one keeps its own name prefix.
 
 | Library                | What it does                                                                   |
 |------------------------+--------------------------------------------------------------------------------|
@@ -359,11 +354,9 @@ which act as soon as they load. The others change nothing until something
 calls them.
 
 * Programs it uses
-This table lists every program outside Emacs that EaaLM uses, and what for.
 EaaLM requires Emacs, git, a C compiler, OpenCode and Workbench. When the
 agent runs in Claude Code, it needs =tmux= too. Every other row is
-optional, Claude Code included. Those programs make something work, or
-work better, when they are on your PATH. A contrib module's programs
+optional, Claude Code included. A contrib module's programs
 matter only when you turn that module on. The sandbox module, for
 example, needs =tmux= as well.
 
