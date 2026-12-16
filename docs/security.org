@@ -5,32 +5,27 @@
 #+ATTR_HTML: :align right :width 320
 [[file:../images/promo/eaalm-3.jpg]]
 
-An agent that drives your computer can do what you can do. EaaLM doesn't hide
-that. Instead, it does four things:
+An agent that drives your computer can do what you can do. EaaLM does four
+things about that:
 
 - It decides who may connect to your Emacs.
 - It gives risky work to agents that cannot reach your account.
 - It leaves what only you may decide with you.
-- It shows you everything on your own screen.
-
-This chapter says where each line is drawn, which part draws it, and where
-there is no line at all.
+- It shows you the agent's work in your Emacs, on your own screen.
 
 Four programs work together, and each one guards its own part:
 
-- [[https://github.com/emacs-os/emacs-os-mcp][emacs-os-mcp]] is the agent's hands in Emacs.
+- [[https://github.com/emacs-os/emacs-os-mcp][emacs-os-mcp]] lets the agent drive your Emacs.
 - [[https://github.com/emacs-os/emacs-os-commander][The emacs-os commander]] is where you talk to the agent.
 - [[https://github.com/a-schaefers/workbench][Workbench]] runs the agent's subagents and sandboxed agents.
 - EaaLM is the Emacs they all work in.
-
-Their own pages have the details. This page puts them together.
 
 * Table of Contents                                       :TOC_4_gh:noexport:
 - [[#in-one-minute][In one minute]]
 - [[#the-agent-runs-as-you][The agent runs as you]]
   - [[#a-conversation-nobody-watches][A conversation nobody watches]]
 - [[#who-can-connect-to-emacs][Who can connect to Emacs]]
-- [[#the-commander-is-a-guest][The commander is a guest]]
+- [[#the-commanders-token][The commander's token]]
   - [[#speaking-as-you-stays-yours][Speaking as you stays yours]]
 - [[#subagents-work-in-a-sandbox][Subagents work in a sandbox]]
 - [[#risky-work-goes-to-a-sandboxed-agent][Risky work goes to a sandboxed agent]]
@@ -57,19 +52,13 @@ Their own pages have the details. This page puts them together.
 | a sandboxed agent (=mail=, =browse=)                        | It reaches one Emacs of its own, in a sandbox, through one MCP server.                                           | The sandbox holds it. The mail Emacs has no network, and the browse Emacs holds nothing of yours.      |
 | the commander                                               | It reaches its own conversation with the agent.                                                                  | Its token does not speak as you.                                                                       |
 | other users, web pages, other machines                      | They reach nothing.                                                                                              | Nothing listens beyond this machine. A connection needs a token, or a socket that only you may open.   |
-| mail you receive, pages an agent reads                      | They reach the mind of the agent that reads them.                                                                | A sandbox holds that agent, and nothing is sent without your yes.                                      |
-
-In short, you trust the agent beside you as you trust yourself, so it works
-where you can see it. Everything that handles text you didn't write runs in a
-box: your mail, the web, a stranger's code. What comes out of the box waits
-for you.
+| mail you receive, pages an agent reads                      | They can steer the agent that reads them.                                                                        | A sandbox holds that agent, and nothing is sent without your yes.                                      |
 
 * The agent runs as you
 The agent you talk to in the commander is Claude Code or OpenCode, and it runs
 as you. Through emacs-os-mcp it has total control of your Emacs, and so of
-your account. It can open any file you can and run any program you can. Lisp
-it evaluates can read any file you can, too. Workbench sandboxes the
-subagents the agent starts, but not the agent itself.
+your account. It can open any file you can and run any program you can.
+Workbench sandboxes the subagents the agent starts, but not the agent itself.
 
 Five things hold it:
 
@@ -81,7 +70,7 @@ Five things hold it:
 - *Your eyes.* It works in your Emacs, on your screen. You see the files it
   opens, the commands it runs and the text it types, as it does them.
 - *Its instructions.* It is told never to read a token, the authinfo file or
-  a private buffer. That is a rule it follows, not a wall.
+  a private buffer, and nothing else keeps it out of them.
 - *Workbench's gates.* Three things need your yes in a dialog: changing to a
   model on an API, starting a task on an API model, and sending a patch
   upstream. Under OpenCode, Workbench refuses them instead. A run that nobody
@@ -91,7 +80,7 @@ Five things hold it:
   agent. What you type into one is hidden from the agent.
 
 emacs-os-mcp keeps the last 1000 events in memory, so the agent knows what
-just happened. That is not an audit log. The record of what the agent did is
+just happened. Those events are not an audit log. The record of what the agent did is
 its host's own. Claude Code keeps a transcript of each session. OpenCode keeps
 its sessions, and =/sessions= in =opencode= opens one again.
 
@@ -107,7 +96,7 @@ yes, so Workbench holds the agent to a short list.
 
 - *It may read and run =wb=.* On its own, the agent may read files and run
   =wb= commands. It may also use Workbench's tools, and OpenCode's skills and
-  to-do list. Nothing else is allowed.
+  to-do list.
 - *Everything else needs your yes.* That includes emacs-os-mcp's tools, so
   the agent cannot drive Emacs on its own. While Workbench's answers
   setting is off, Workbench refuses each such request at once. With it on,
@@ -129,15 +118,15 @@ Workbench's [[https://github.com/a-schaefers/workbench/blob/main/ARCHITECTURE.md
 /Asks with nobody at a terminal/ and /Live on OpenCode's background service/.
 
 * Who can connect to Emacs
-emacs-os-mcp is the way into your Emacs, and it lets in only your own agents:
+emacs-os-mcp is the way into your Emacs, and it lets in only programs that run
+as you:
 
 - *This machine only.* It listens on =127.0.0.1=, the loopback address, which
-  only this machine can reach. Clients connect to the front door on port
-  8731, and each Emacs also has a free port of its own. Every Emacs also
+  only this machine can reach. Clients connect to port 8731, and each Emacs also has a free port of its own. Every Emacs also
   serves on a unix socket in =/run/user/UID/emacs-os-mcp/8731/=. The
   directories have mode 700 and the sockets mode 600, so only your user can
   open them.
-- *Only with the key.* Every request needs a bearer token. The token is
+- *Only with the token.* Every request needs a bearer token. The token is
   random, and a new one is made at each login. It lives in a file of mode 600
   in your runtime directory. Where there is no runtime directory, as on a
   Mac, the file is in =~/.emacs.d=. Claude Code reads the file each time it
@@ -147,8 +136,7 @@ emacs-os-mcp is the way into your Emacs, and it lets in only your own agents:
 - *Not from a web page.* emacs-os-mcp refuses a request that carries an
   Origin header, as a browser's does. It also checks the Host header, so a
   web page cannot reach Emacs through DNS rebinding. These checks run before
-  emacs-os-mcp reads any of the request's body, and its parsing is strict and
-  bounded.
+  emacs-os-mcp reads any of the request's body.
 - *No port at all, if you like.* Set =emacs-os-mcp-tcp= to =nil=, and Emacs
   serves on its sockets only. The agent then connects through a small bridge
   that reads the token for each message. Every program on this machine can
@@ -158,7 +146,7 @@ The token keeps out other users, web pages and DNS rebinding. It does not keep
 out your own programs, because anything running as you can read the token
 file. emacs-os-mcp's [[https://github.com/emacs-os/emacs-os-mcp#how-it-works][How it works]] and [[https://github.com/emacs-os/emacs-os-mcp#over-a-unix-socket-with-no-port][Over a unix socket]] have the details.
 
-* The commander is a guest
+* The commander's token
 The commander talks to the agent with a Workbench /agent token/ (=wba-=).
 That token does not speak as you. The commander's lines reach the agent
 marked =[agent emacs-os-commander]=, and the commander sees only its own
@@ -194,26 +182,26 @@ Three rules guard it:
   It checks again after each prompt.
 - *You can end it at once* with =wb server token revoke emacs-os-commander-as-user=.
 
-These rules guard the commands, not the file. Lisp evaluated in your Emacs can
-read =~/.authinfo=, where the commander's tokens live. The agent's
-instructions forbid it to read them. An encrypted =~/.authinfo.gpg= keeps
+These rules guard the commands. Lisp evaluated in your Emacs can still read
+=~/.authinfo=, where the commander's tokens live, and only the agent's
+instructions forbid that. An encrypted =~/.authinfo.gpg= keeps
 them from every program that lacks your passphrase (see [[#your-secrets][Your secrets]]). The
 commander's [[https://github.com/emacs-os/emacs-os-commander#optional-delegate-token][Optional delegate token]] has the details.
 
 * Subagents work in a sandbox
 The agent hands coding work to Workbench's subagents. Each subagent works in
-a sandbox, which limits what it may touch. On Linux the sandbox is Landlock,
-and on macOS it is Seatbelt. Both are built into the operating system.
+a sandbox, which limits what it may touch. On Linux the subagents' sandbox is
+Landlock, and on macOS it is Seatbelt. Both are built into the operating system.
 
 - *They write only their own copy* of the project, never your checkout.
-  Their work is merged only after it is reviewed and accepted.
+  Their work is merged only through =wb accept=.
 - *They can read the machine, except what is hidden.* Workbench hides these
   from every subagent:
   - credential stores, such as =~/.ssh=, =~/.gnupg=, =~/.password-store=,
     =~/.netrc=, =~/.git-credentials= and =~/.authinfo=, with the copies
     beside them. On a Mac it also hides the keychains, cookies, mail and
     browser profiles.
-  - Claude's own directory.
+  - Claude Code's own directory.
   - =~/.emacs.d=, with its backups and emacs-os-mcp's token.
   - Workbench's own state and tokens.
   - everything you name with =wb hide=.
@@ -240,22 +228,20 @@ goes to a /sandboxed agent/. A sandboxed agent is a separate agent. It drives
 a sandboxed Emacs of its own and nothing else, and it never gets your Emacs.
 
 Each sandboxed Emacs runs a /profile/, =mail= or =browse=, which says what it
-holds. The rule behind the two profiles is this: never give one agent your
-private data, text from strangers and a way out, all three together.
+holds. The two profiles follow one rule. Never give one agent your private
+data, text from strangers and a way out, all three together.
 
 - =mail= has your mail and strangers' text. So its Emacs has no network, and
   what it wants sent becomes a draft that you review.
 - =browse= has strangers' text and the network. So it has nothing of yours.
 
-One way out stays open: the agent's own model, which reads what the agent
+The agent's own model stays a way out, because it reads what the agent
 reads. With a model on this machine, nothing leaves. With an API model, or on
 your Claude subscription, your mail goes to that provider as the agent reads
 it. For mail, a model on this machine is the private choice
 (=wb profiles add mail ... --model local=).
 
 ** Choose the way for each job
-You choose one of four ways for each job:
-
 1. The agent with your Emacs. This is the way for local work.
 2. The agent, with a sandboxed agent beside it that has its own Emacs (=mail=
    or =browse=). This is the way for risky work.
@@ -270,9 +256,8 @@ of its own, whose header says =sandbox: mail= or =sandbox: browse=.
 kind of agent a buffer talks to. See [[./documentation.org#commander-keys][Commander keys]].
 
 ** Set up the sandboxed agents
-The browse sandbox needs Linux. The mail sandbox also runs on a Mac. Each
-of the programs sets up its own piece. Do these steps in order, or ask the
-agent to:
+The browse sandbox needs Linux. The mail sandbox also runs on a Mac. Do these
+steps in order, or ask the agent to:
 
 1. emacs-os-mcp starts each sandboxed copy of Emacs. [[https://github.com/emacs-os/emacs-os-mcp][Its README]] says what to
    install, under Sandboxed Emacsen. On Linux you need =bwrap= and =tmux=,
@@ -291,7 +276,7 @@ Then run =M-x eaalm-connect= again. The end of its report says what each part
 still misses.
 
 ** What the sandbox holds
-On Linux the sandbox is bubblewrap. A profile gets an empty home kept in
+On Linux a sandboxed Emacs runs in bubblewrap. A profile gets an empty home kept in
 memory, a read-only system, and an environment built from nothing.
 emacs-os-mcp and the profile's own init are there too, read-only. The profile
 gets no display of yours, no D-Bus and no agent sockets.
@@ -301,7 +286,7 @@ gets no display of yours, no D-Bus and no agent sockets.
   fetches, outside the sandbox.
 - *=browse=* reaches the web through a network of its own (pasta). Every
   private and home network range is blocked, and no port is forwarded either
-  way. It gets no data of yours at all.
+  way.
 - *Its own socket.* A profile serves on a socket of its own, which only your
   user can open. It joins nothing of your Emacs: no port, no token, nothing
   forwarded.
@@ -319,7 +304,7 @@ gets no display of yours, no D-Bus and no agent sockets.
   The launcher also refuses to run on a kernel that would let a sandbox type
   into your terminal.
 
-On a Mac the sandbox is Seatbelt, which denies everything it is not told to
+On a Mac a sandboxed Emacs runs in Seatbelt, which denies everything it is not told to
 allow. Only =mail= runs there. =browse= is refused until it can be kept off
 your home network. emacs-os-mcp's [[https://github.com/emacs-os/emacs-os-mcp#sandboxed-emacsen-profiles][Sandboxed Emacsen]] and EaaLM's [[./contrib-modules.org#sandbox-contrib][Sandbox]] have
 the details.
@@ -345,9 +330,8 @@ Buffer names, prompts and frame titles are not hidden. A sandbox's reply
 shows as plain text, with no live links. Hidden characters, and characters
 that change the direction of the text, are made visible.
 
-The mark guards against reading by accident. It is not a wall: Lisp evaluated
-in your Emacs still reaches every buffer, and only the agent's instructions
-keep it out. emacs-os-mcp's [[https://github.com/emacs-os/emacs-os-mcp#private-buffers][Private buffers]], the commander's [[https://github.com/emacs-os/emacs-os-commander#sandboxed-conversations][Sandboxed
+The mark guards only against reading by accident (see
+[[#what-none-of-this-protects-against][What none of this protects against]]). emacs-os-mcp's [[https://github.com/emacs-os/emacs-os-mcp#private-buffers][Private buffers]], the commander's [[https://github.com/emacs-os/emacs-os-commander#sandboxed-conversations][Sandboxed
 conversations]] and Workbench's [[https://github.com/a-schaefers/workbench#sandboxed-subagents][Sandboxed subagents]] have the details.
 
 * Nothing is sent without your yes
@@ -356,7 +340,7 @@ draft to the outbox. In your own Emacs, outside every sandbox,
 =M-x outbox-review= shows you each draft before anything leaves.
 
 - EaaLM treats each draft as hostile, since a mail the agent read may have
-  turned it. Before it reads a draft, EaaLM moves it out of reach, into a
+  steered it. Before it reads a draft, EaaLM moves it out of reach, into a
   directory no sandbox can ever be given.
 - You see the recipients first. An address you never sent a reviewed draft
   to is marked =NEW=.
@@ -395,7 +379,7 @@ Each token lives in its own place:
 | Token                                              | Where                                                                                               | Made                           |
 |----------------------------------------------------+-----------------------------------------------------------------------------------------------------+--------------------------------|
 | emacs-os-mcp's                                     | =/run/user/UID/emacs-os-mcp/token= (mode 600)                                                       | new at each login              |
-| the commander's agent and delegate ones            | =~/.authinfo=, or =~/.authinfo.gpg=; Workbench keeps only their hash                                | by you, with =wb server token= |
+| the commander's agent and delegate ones            | =~/.authinfo= or =~/.authinfo.gpg= (Workbench keeps only their hash)                                | by you, with =wb server token= |
 | Workbench's own key                                | =~/.config/workbench/chat-token= (mode 600)                                                         | by Workbench                   |
 | Workbench's copy of your Claude subscription token | =~/.config/workbench/claude-code.token= (mode 600), read only by the keyhole, outside every sandbox | by =wb setup --claude-code=    |
 | other apps' Workbench tokens                       | =~/.workbench-tokens/NAME=, hidden from every subagent                                              | by you                         |
@@ -411,12 +395,10 @@ Emacs reads the new one.
   [[./documentation.org#trusted-content][Trusted content]] lists the tools.
 - *Org's code blocks ask* before they run outside =trusted-content=, with the
   [[./contrib-modules.org#org-contrib][Org]] module.
-- *Subagents' code is reviewed* before it is merged into your project.
 
 * What you install
-- *Every package is at a known commit.* Most users run the stable channel.
-  There, every package is pinned to a commit in =pins.eld=, and each
-  tree-sitter grammar is built at the version its mode names. Nothing moves
+- *Every package is at a known commit.* On the stable channel, every package
+  is pinned to a commit in =pins.eld=, and each tree-sitter grammar is built at the version its mode names. Nothing moves
   until you run =M-x eaalm-update=, and you can go back (see [[./documentation.org#update-and-rollback][Update and
   rollback]]).
 - *The project guards its own code.* Only a pull request whose tests passed
@@ -426,12 +408,11 @@ Emacs reads the new one.
   owner merges. See [[./contributing.org][Contributing]].
 
 * What leaves your machine
-- *The agent* sends what it reads to its model's provider, as any coding agent
-  does. For Claude Code, that is Anthropic. In OpenCode, it is the provider
+- *The agent* sends what it reads to its model's provider. For Claude Code, that is Anthropic. In OpenCode, it is the provider
   of the model you picked there.
 - *Subagents* on your own GPU send nothing anywhere. A subagent on an API
   model sends what it reads to that model's provider. You can keep a project
-  off API models altogether; see Workbench's [[https://github.com/a-schaefers/workbench#safety-and-privacy][Safety and privacy]].
+  off API models altogether, as Workbench's [[https://github.com/a-schaefers/workbench#safety-and-privacy][Safety and privacy]] says.
 - *Sandboxed agents* send what they read, your mail or the pages, to their
   model's provider. For a mail agent on your Claude subscription, that is
   Anthropic. When the model runs on this machine, nothing is sent.
@@ -447,13 +428,13 @@ Emacs reads the new one.
   would a person at your keyboard, and connect only agents you trust.
 - *Your own programs.* Anything running as you can read emacs-os-mcp's token.
   It can also read your authinfo, unless the file is encrypted.
-- *The private mark is not a wall.* Lisp in your Emacs reaches every buffer.
-  Only the agent's instructions keep it out.
+- *Lisp reaches private buffers.* Lisp evaluated in your Emacs reaches every
+  buffer, whatever its mark. Only the agent's instructions keep the agent out.
 - *A sandbox doesn't make an agent honest.* What it reads can steer it, and
   its replies and drafts are its way out. Read them as you would a
   stranger's. Don't type a password into a sandbox, don't run what it tells
   you to, and don't open the links it shows.
-- *What you hand it.* What you type or paste into =browse= goes to an agent on
+- *What you hand a sandbox.* What you type or paste into =browse= goes to an agent on
   the network. Copying a sandbox's text out is your choice.
 - *A sandbox lives on between conversations.* For a clean one, restart it
   with =M-x emacs-os-mcp-profile-restart=.
@@ -486,7 +467,7 @@ service again at the next line the commander sends. To keep the commander from
 starting the agent, revoke its token or stop the web app.
 
 =M-x emacs-os-mcp-status= shows what is listening. If another Emacs of yours
-still serves, it takes over the front door within a second. So turn the mode
+still serves, it takes over port 8731 within a second. So turn the mode
 off in each Emacs.
 
 * A checklist

@@ -5,21 +5,16 @@
 #+ATTR_HTML: :align right :width 320
 [[file:../images/promo/eaalm-2.jpg]]
 
-This chapter is for your first days with EaaLM, once the agent answers you
-in the commander. It starts with the keys you use every day, and how to
-work with the agent. Then it says where your own settings go and how EaaLM
-is put together. If you have not installed EaaLM yet, start with the
-[[./quick-start.org][Quick start]].
+If you have not installed EaaLM yet, start with the [[./quick-start.org][Quick start]].
 
 * Table of Contents                                       :TOC_4_gh:noexport:
 - [[#finding-your-way][Finding your way]]
   - [[#editing-style][Editing style]]
   - [[#the-function-keys][The function keys]]
-  - [[#the-emacs-tutorial][The Emacs tutorial]]
   - [[#universal-argument][Universal argument]]
   - [[#find-a-module-or-package][Find a module or package]]
   - [[#find-a-key][Find a key]]
-  - [[#describe-functions][Describe functions]]
+  - [[#describe-keys-functions-and-variables][Describe keys, functions and variables]]
   - [[#when-something-is-wrong][When something is wrong]]
 - [[#working-with-the-agent][Working with the agent]]
   - [[#what-to-ask][What to ask]]
@@ -41,7 +36,7 @@ is put together. If you have not installed EaaLM yet, start with the
 This manual uses Emacs's own keys, which the setup box calls /Holy/. The
 name comes from Spacemacs.
 ~C-x C-f~ opens a file, ~C-x C-s~ saves it and ~M-x~ runs any command by
-name. These are the keys of every Emacs manual and tutorial on the web.
+name. Emacs's own manual and tutorial teach these keys.
 
 EaaLM adds keys of its own. Most of them sit on the keys Emacs leaves for
 you, which are ~C-c~ and a letter, and ~F5~ to ~F9~. In code, EaaLM also uses
@@ -49,13 +44,12 @@ the keys each language already has, such as SLIME's ~C-c C-d d~ for
 documentation and ~M-.~ for definitions.
 
 A few keys sit outside ~C-c~ and a letter, and some of them replace an
-Emacs key. Some of these keys are /named defaults/. A named default is a
+Emacs key. Several of these keys are /named defaults/. A named default is a
 choice EaaLM makes for everyone, which you can switch off by its name. The
 last column gives that name:
 
 | Key                                                               | What it does in EaaLM                                         | Named default     |
 |-------------------------------------------------------------------+---------------------------------------------------------------+-------------------|
-| ~C-`~ and ~F12~                                                   | bring up the commander                                        | none              |
 | ~F1~                                                              | open this manual (Emacs's help stays on ~C-h~)                | =f1-manual=       |
 | ~C-s~ and ~C-r~                                                   | search the buffer with consult (isearch stays on ~C-M-s~)     | =consult-search=  |
 | ~M-/~                                                             | expand text at point with hippie-expand                       | none              |
@@ -76,8 +70,7 @@ Coming from Vim? Choose /Evil/ instead, and you get Vim's keys. ~SPC~ then
 opens EaaLM's commands, as a leader key does in Vim. See [[./vim-users.org][Vim users]].
 
 ** The function keys
-You will use these keys every day. They do the same in every buffer, and the
-first two reach the agent:
+These keys do the same in every buffer, and the first two reach the agent:
 
 | Key   | What it does                                                         |
 |-------+----------------------------------------------------------------------|
@@ -91,14 +84,8 @@ first two reach the agent:
 | ~F9~  | set or clear a breakpoint on this line                               |
 
 Emacs starts with its own indentation. The house style indents each language
-the way its formatter or community does. That is also how the agent writes
-code.
-
-Help stays on ~C-h~, where Emacs has always had it.
-
-** The Emacs tutorial
-New to Emacs? Press ~C-h t~ for Emacs's own tutorial (see
-[[./beginners-tutorial.org#start-the-emacs-tutorial][Start the Emacs tutorial]]), then read the [[./beginners-tutorial.org][Beginners tutorial]].
+the way its formatter or community does. The agent writes code in the house
+style too.
 
 ** Universal argument
 ~C-u~ before a command changes what it does, as everywhere in Emacs. For
@@ -112,9 +99,9 @@ example:
   the buffer's. Both are among [[./documentation.org#language-servers-and-linters][the code keys]].
 
 ** Find a module or package
-Every module is one short file. A comment at its top says what it does and
-lists its keys. These help you find where a package is set up, or read
-its code:
+Every module is one file. A comment at its top says what it does and lists
+its keys. You can find where a package is set up, or read its code, in four
+ways:
 
 - The [[./modules.org][Modules]] chapter lists each module's packages.
 - ~C-c p s g~ in =~/.emacs.d= searches every module for a name as you type.
@@ -137,8 +124,8 @@ Emacs shows you its keys in several ways:
 - ~M-x which-key-mode~ turns on a list of the keys that can follow, shown
   as you type. It is built into Emacs.
 
-** Describe functions
-Emacs describes itself. Learn three keys first. ~C-h k~ describes a key,
+** Describe keys, functions and variables
+Learn three keys first. ~C-h k~ describes a key,
 ~C-h f~ a function and ~C-h v~ a variable. Each help buffer links to the
 source. [[./documentation.org#getting-help][Getting help]] has the rest.
 
@@ -148,13 +135,11 @@ line each, and what to do about it. When Emacs does not start, run
 =~/.emacs.d/bin/eaalm doctor= in a shell for the same check. See [[./documentation.org#the-doctor][The doctor]].
 
 * Working with the agent
-You talk to the agent in the commander. Press ~C-`~ or ~F12~, type your
-request after the =λ= prompt, and press ~RET~. The agent works in this
-Emacs while you watch, and its answer appears below your line.
+You talk to the agent in [[./quick-start.org#talk-to-the-agent][the commander]]. The agent works in this Emacs
+while you watch, and its answer appears in the commander.
 
 ** What to ask
-Ask in plain words, as you would ask a person beside you. These three
-requests show the range:
+Ask in plain words, as you would ask a person beside you. For example:
 
 #+BEGIN_EXAMPLE
   How do I see two parts of one file at the same time?
@@ -200,25 +185,25 @@ keeps a transcript of each session. OpenCode keeps its sessions, and
 
 ** What it costs
 Each request uses the agent's model, and so may each subagent. A paid
-model costs money for each use, or counts against your plan.
-[[./quick-start.org#costs-and-models][Costs and models]] says what costs money.
+model costs money for each use, or counts against your [[./quick-start.org#costs-and-models][plan]].
 
-Workbench's README says that it spends money or raises a limit only when
-you say so.
+Workbench spends money or raises a limit only when you say so, as its
+README states.
 
 The subagents have a day cap. It stops their work on API models once they
-have spent that much in a day. Workbench suggests $5 a day when it first
-sets the cap ([[https://github.com/a-schaefers/workbench/blob/main/ARCHITECTURE.md#spend-what-an-api-task-costs][Spend]]). You change the cap in the Settings of Workbench's
+have spent that much in a day. Workbench [[https://github.com/a-schaefers/workbench/blob/main/ARCHITECTURE.md#spend-what-an-api-task-costs][suggests $5 a day]] when it
+first sets the cap. You change the cap in the Settings of Workbench's
 web app, or in a terminal with =wb route cap= and a number of dollars. A
 model on a plan, such as OpenCode Go, uses up the plan's quota instead of
 money. When the quota runs out, the subagents' tasks wait for the plan to
 reset.
 
 The agent itself has no day cap. When the agent runs in OpenCode,
-Workbench runs its conversation and counts what it spends, but nothing in
-Workbench caps it. Only your provider's limits stop it, such as
-your plan's quota or a spending limit you set with an API provider. To see
-what the conversation has cost so far, run =wb chat thread list= in a
+Workbench runs its conversation and counts what it spends. Only your
+provider's limits stop the agent, such as your plan's quota or a spending
+limit you set with an API provider.
+
+To see what the conversation has cost so far, run =wb chat thread list= in a
 terminal. Each conversation is a line there, and =spend_usd= is its cost in
 dollars.
 
@@ -227,9 +212,8 @@ shows how close the rate limits are, when the program reports them.
 
 ** When the agent changes Emacs
 Emacs is a running Lisp program, and it can change any part of itself
-while it runs. The agent uses that. When you ask for a change, it often
-writes some Lisp and evaluates it in your running Emacs, so the change
-works at once. The [[./index.org][front page]] tells the idea behind this.
+while it runs. When you ask for a change, the agent often writes some Lisp
+and evaluates it in your running Emacs, so the change works at once.
 
 A change made this way lasts until Emacs quits. To keep it, the agent
 writes it to a file that loads at every start. Your own changes go in
@@ -259,8 +243,8 @@ Two places are yours, and they differ in when they load:
   work. The /user file/, =lisp.d/user.el=, is the first file in it, made for
   you. [[#your-own-lisp-lispd][Your own Lisp: lisp.d]] says more.
 
-Nothing personal goes in the repository. Your accounts and settings live in
-your home directory, where git never sees them:
+Your accounts and settings live in your home directory, outside the
+repository:
 
 | File             | What goes there                                                                 |
 |------------------+---------------------------------------------------------------------------------|
@@ -275,8 +259,8 @@ To make your personal file, copy the template:
 #+END_SRC
 
 Then fill in what you use. The modules never set the personal file's
-variables, so what you put there wins. The file also says what loads (see
-[[#modules-at-a-glance][Modules at a glance]]). Run =M-x boot-reload= =personal= to apply it again
+variables, so what you put there wins. The file also says
+[[#modules-at-a-glance][what loads]]. Run =M-x boot-reload= =personal= to apply it again
 without a restart. [[./documentation.org#the-personal-file-in-depth][The personal file in depth]] has the rest.
 
 * Tell EaaLM where your code is
@@ -315,10 +299,9 @@ back when an update breaks something.
 
 * Sandboxed agents
 Risky work, such as reading your mail or browsing the web, goes to a
-sandboxed agent. That agent reaches only what it needs, and it drives an
-Emacs of its own, never yours. You start one by typing =/sandbox= in the
-commander. That needs the delegate token, which Quick start helps you make
-in [[./quick-start.org#let-the-commander-answer-for-you][Let the commander answer for you]].
+sandboxed agent. The sandboxed agent drives an Emacs of its own, never
+yours. You start one by typing =/sandbox= in the commander. That needs the
+[[./quick-start.org#let-the-commander-answer-for-you][delegate token]].
 [[./security.org#risky-work-goes-to-a-sandboxed-agent][Risky work goes to a sandboxed agent]] says when to use one and how to set
 it up.
 
@@ -356,13 +339,12 @@ modules and switch defaults off or on. [[./documentation.org#what-loads][What lo
 
 Two optional modules are in the manifest. =init-leader= gives you [[./documentation.org#a-menu-of-keys-on-m-m][a menu of
 keys on M-m]]. =init-evil= gives you Vim's keys, and =M-x eaalm-setup= is the
-easier way to turn it on. Many more optional modules are in =contrib/=. They
-cover Org, mail, LaTeX, containers, more languages and other things. You
+easier way to turn it on. Over 30 optional modules are in =contrib/=. They
+cover Org, mail, LaTeX, containers and more languages. You
 turn one on by naming it in =boot-enabled-modules=. See [[./contrib-modules.org][Contrib modules]].
 
 To add a package of your own, put a =use-package= form in your
-[[#your-own-lisp-lispd][lisp.d]]. [[./documentation.org#changing-eaalm][Changing EaaLM]] lists the other ways to change EaaLM, the
-safest first.
+[[#your-own-lisp-lispd][lisp.d]].
 
 When a module fails to load, EaaLM skips it and starts the rest.
 [[./documentation.org#the-boot-log][The boot log]] says how to see what went wrong.
@@ -414,7 +396,7 @@ fresh copy at the next start.
 - =~/.emacs.d/debug-adapters/= -- debug adapters fetched by ~F7~ (ignored by
   git).
 - =~/.emacs.d/user-defaults.el= -- the template of your user file.
-- =~/.emacs.d/lisp.d/= -- your own Lisp, loaded last (ignored by git);
+- =~/.emacs.d/lisp.d/= -- your own Lisp, loaded last (ignored by git).
   =lisp.d/user.el= is your user file.
 - =~/.personal.el=, =~/.authinfo=, =~/.wl= -- yours, outside the repository.
 
@@ -422,9 +404,7 @@ The repository ignores everything but its own files (see =.gitignore=), so
 caches, history and packages never end up in a commit.
 
 * How-tos
-Each quick answer below links to its details.
-
-- Ask the agent for anything: ~C-`~ drops the commander down, ~F12~ opens it
+- Talk to the agent: ~C-`~ drops the commander down, ~F12~ opens it
   in a window ([[./beginners-tutorial.org#talk-to-the-agent][Talk to the agent]]).
 - Connect Emacs to Workbench: =M-x eaalm-connect=
   ([[./quick-start.org#connect-emacs-to-workbench][Connect Emacs to Workbench]]).

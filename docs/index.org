@@ -210,14 +210,14 @@ version 3.
 
 * The manual
 The manual is in chapters, in the order to read them. In Emacs, ~F1~ opens
-it; on the web it is at [[https://emacs-os.github.io/EaaLM/][emacs-os.github.io/EaaLM]].
+it. On the web it is at [[https://emacs-os.github.io/EaaLM/][emacs-os.github.io/EaaLM]].
 
 #+ATTR_HTML: :class chapters
 - [[./quick-start.org][Quick start]] takes you from nothing to your first request.
 - [[./first-week.org][Your first week]] shows the everyday keys, working with the agent, the
   personal file and your own Lisp.
 - [[./beginners-tutorial.org][Beginners tutorial]] teaches Emacs itself, for those new to it.
-- [[./documentation.org][Documentation]] explains every concept, package and key.
+- [[./documentation.org][Documentation]] explains the concepts, packages and keys.
 - [[./security.org][Security]] says what the agent can reach and what stays yours.
 - [[./modules.org][Modules]] lists the modules and what each one brings.
 - [[./contrib-modules.org][Contrib modules]] describes the optional modules, such as Org, mail and

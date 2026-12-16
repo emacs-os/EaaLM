@@ -1,12 +1,12 @@
 #+TITLE: Vim users
-#+DESCRIPTION: EaaLM with Vim keys: turn on Evil, what it brings, the leader key on SPC, and how it compares with Spacemacs and Doom.
+#+DESCRIPTION: EaaLM with Vim keys: turn on Evil, what Evil brings and the leader key on SPC.
 #+STARTUP: overview
 
 #+ATTR_HTML: :align right :width 320
 [[file:../images/promo/eaalm-1.jpg]]
 
-EaaLM works with Emacs keys or with Vim keys. On the first start, it asks
-which you want: answer /Evil/ for Vim keys. Evil is the package that gives
+EaaLM works with Emacs keys or with Vim keys. On the first start, EaaLM
+asks which you want. Answer /Evil/ for Vim keys. Evil is the package that gives
 Emacs Vim's keys.
 
 The rest of this manual uses the Emacs keys. With Evil on, the function
@@ -14,21 +14,20 @@ keys, ~C-c l~ and most other keys with ~Ctrl~ still work as written there.
 
 * Table of Contents                                       :TOC_4_gh:noexport:
 - [[#turn-on-evil][Turn on Evil]]
-- [[#what-it-brings][What it brings]]
+- [[#what-evil-brings][What Evil brings]]
   - [[#evil-and-its-extras][Evil and its extras]]
   - [[#settings-from-doom][Settings from Doom]]
   - [[#the-cursor][The cursor]]
   - [[#keys-that-stay-emacss][Keys that stay Emacs's]]
   - [[#buffers-that-start-in-emacs-keys][Buffers that start in Emacs keys]]
 - [[#the-leader-key][The leader key]]
-- [[#spacemacs-and-doom][Spacemacs and Doom]]
 
 * Turn on Evil
 To switch to Vim keys later, follow these steps:
 
 1. Run =M-x eaalm-setup=.
 2. Pick /Keys/, then /Evil/.
-3. Let it restart Emacs. On that start, Elpaca installs Evil and the
+3. Let =eaalm-setup= restart Emacs. On that start, Elpaca installs Evil and the
    packages that go with it.
 
 To go back to the Emacs keys, do the same and pick /Holy/.
@@ -38,12 +37,12 @@ You can also write the choice in your personal file, =~/.personal.el=.
 =(setq boot-enabled-modules '(init-evil))=. That still works, and EaaLM
 does not ask you.
 
-* What it brings
+* What Evil brings
 ** Evil and its extras
 - [[https://github.com/emacs-evil/evil][Evil]] gives you Vim's keys and states. ~u~ undoes and ~C-r~ redoes,
   through Emacs's own =undo-redo=.
 - [[https://github.com/emacs-evil/evil-collection][evil-collection]] gives Vim keys to Magit, Dired, help, the minibuffer,
-  the shells and most other built-in and popular modes.
+  the shells and many other modes.
 - [[https://github.com/linktohack/evil-commentary][evil-commentary]] comments code out, or back in, with ~gc~.
 - [[https://github.com/emacs-evil/evil-surround][evil-surround]] adds, changes and deletes the brackets or quotes around
   text, with ~ys~, ~cs~ and ~ds~. In visual state, the key is ~S~.
@@ -90,58 +89,43 @@ terminal, Konsole, kitty and iTerm2.
 Some buffers have keys of their own, so they start in Emacs keys. Press
 ~C-z~ to switch. These buffers are:
 
-- the embr browser;
-- the Jellyfin galleries;
-- mpv;
+- the embr browser
+- the Jellyfin galleries
+- mpv
 - Wanderlust's folders, summary and messages (a draft you write is in Vim
-  keys);
-- rcirc.
+  keys)
+- rcirc
 
 ERC starts in insert state, at its prompt.
 
 * The leader key
-A /leader key/ is a key that starts a menu of short key sequences. In EaaLM,
-the leader is ~SPC~, in normal, visual and motion states. ~SPC SPC~ is the
-same as ~M-x~. As you type, the built-in which-key shows what each prefix
-holds.
+A /leader key/ is a key that starts a menu of short key sequences.
+[[https://www.spacemacs.org][Spacemacs]] and [[https://github.com/doomemacs/doomemacs][Doom Emacs]] made ~SPC~ the leader first, and EaaLM follows
+them. ~SPC SPC~ is the same as ~M-x~. As you type, the built-in which-key
+shows what each prefix holds.
 
-~SPC~ is the leader in every buffer. In Magit, Dired, help, Info and other
-modes, evil-collection gives ~SPC~ a meaning of the mode's own. The leader
-comes first there too. In Emacs state (~C-z~) and in insert state, ~SPC~
-types a space.
+In normal, visual and motion states, ~SPC~ is the leader in every buffer.
+In Magit, Dired, help, Info and other modes, evil-collection gives ~SPC~ a
+meaning of the mode's own, and the leader comes first there too. In Emacs
+state (~C-z~) and in insert state, ~SPC~ types a space.
 
-| Prefix  | For      | Keys                                                                                             |
-|---------+----------+--------------------------------------------------------------------------------------------------|
-| ~SPC f~ | files    | ~f~ find, ~r~ recent, ~s~ save, ~d~ Dired here, ~e~ ediff two files                              |
-| ~SPC b~ | buffers  | ~b~ switch, ~k~ kill, ~i~ ibuffer                                                                |
-| ~SPC p~ | project  | ~p~ switch, ~f~ find file, ~s~ search, ~d~ Dired, ~c~ compile                                    |
-| ~SPC s~ | search   | ~s~ this buffer, ~p~ the project                                                                 |
-| ~SPC w~ | windows  | ~w~ other, ~v~ split right, ~s~ split below, ~d~ delete, ~o~ only this one                       |
-| ~SPC g~ | git      | ~g~ Magit, ~b~ blame                                                                             |
-| ~SPC t~ | terminal | ~t~ eat here, ~s~ a shell here                                                                   |
-| ~SPC c~ | code     | ~c~ compile (~F5~), ~d~ debug (~F7~), ~b~ breakpoint (~F9~)                                      |
-| ~SPC a~ | apps     | ~a~ the commander, ~m~ mail, ~i~ IRC, ~w~ eww; ~b~ embr and ~s~ songs with their contrib modules |
-| ~SPC h~ | help     | ~h~ this manual (~F1~), ~f~ function, ~v~ variable, ~k~ key                                      |
-| ~SPC e~ | Emacs    | ~u~ your user file, ~d~ diff it with the template, ~p~ your personal file, ~r~ reload a module   |
-| ~SPC q~ | quit     | ~q~ quit Emacs                                                                                   |
+| Prefix  | For      | Keys                                                                                                 |
+|---------+----------+------------------------------------------------------------------------------------------------------|
+| ~SPC f~ | files    | ~f~ find, ~r~ recent, ~s~ save, ~d~ Dired here, ~e~ ediff two files                                  |
+| ~SPC b~ | buffers  | ~b~ switch, ~k~ kill, ~i~ ibuffer                                                                    |
+| ~SPC p~ | project  | ~p~ switch, ~f~ find file, ~s~ search, ~d~ Dired, ~c~ compile                                        |
+| ~SPC s~ | search   | ~s~ this buffer, ~p~ the project                                                                     |
+| ~SPC w~ | windows  | ~w~ other, ~v~ split right, ~s~ split below, ~d~ delete, ~o~ only this one                           |
+| ~SPC g~ | git      | ~g~ Magit, ~b~ blame                                                                                 |
+| ~SPC t~ | terminal | ~t~ eat here, ~s~ a shell here                                                                       |
+| ~SPC c~ | code     | ~c~ compile (~F5~), ~d~ debug (~F7~), ~b~ breakpoint (~F9~)                                          |
+| ~SPC a~ | apps     | ~a~ the commander, ~m~ mail, ~i~ IRC, ~w~ eww, and with their contrib modules ~b~ embr and ~s~ songs |
+| ~SPC h~ | help     | ~h~ this manual (~F1~), ~f~ function, ~v~ variable, ~k~ key                                          |
+| ~SPC e~ | Emacs    | ~u~ your user file, ~d~ diff it with the template, ~p~ your personal file, ~r~ reload a module       |
+| ~SPC q~ | quit     | ~q~ quit Emacs                                                                                       |
 
 The table lives in =leader-keys=, in =lib/leader-keys.el=. The
 [[./documentation.org#a-menu-of-keys-on-m-m][menu on M-m]] shares it. EaaLM builds the menu from the table once Emacs has
 started, so a contrib module can add its own entries. A command whose
 module or package you turned off is not in the menu. You can add your own
 entries from =lisp.d/=, as [[./documentation.org#a-menu-of-keys-on-m-m][A menu of keys on M-m]] shows.
-
-* Spacemacs and Doom
-We love [[https://www.spacemacs.org][Spacemacs]] and [[https://github.com/doomemacs/doomemacs][Doom Emacs]]. They made the ~SPC~ leader first, and
-EaaLM's leader follows their lead.
-
-Do you want a full Evil distribution, with Vim keys done thoroughly across
-everything? Then use one of them. Their authors have spent years on Vim
-keys.
-
-- Spacemacs offers Vim, Emacs or hybrid style. This manual owes its shape
-  to Spacemacs's manual.
-- Doom is fast, puts Vim first and is carefully engineered.
-
-Every module in EaaLM is plain =use-package=, so it is easy to borrow from
-either side.
