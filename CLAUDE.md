@@ -583,6 +583,11 @@ Where they run:
 No Unicode em-dashes, en-dashes or emojis in `CLAUDE.md` or code comments.
 Use `--` with spaces, or rewrite.
 
+The owner's full rules against slop and AI-isms (2026-12-16) live in
+`.claude/rules/writing.md`, which Claude Code loads with this file. Read it
+before writing anything here: the manual, a commit, a pull request, a
+message. The house style in this file wins where they differ.
+
 ## The manual
 
 The manual is `docs/`: `docs/index.org`, the introduction and the list of
