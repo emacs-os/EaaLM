@@ -472,7 +472,10 @@ A rise is announced with the count and nothing else."
               (outbox-review-count-mode 1)
               (should (equal " Drafts 2 " (substring-no-properties
                                            outbox-review-count-string)))
-              (should (memq 'outbox-review-count-string global-mode-string)))
+              (should (memq 'outbox-review-count-string global-mode-string))
+              ;; A list that starts with a symbol is one conditional
+              ;; construct, which the tab bar showed as *invalid*.
+              (should (stringp (car global-mode-string))))
           (outbox-review-count-mode -1)))
       (should (equal '(2) risen))
       (should-not (memq 'outbox-review-count-string global-mode-string))

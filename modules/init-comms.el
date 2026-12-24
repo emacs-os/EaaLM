@@ -70,8 +70,11 @@ keeps what was read in the files' names."
                             'local-map (make-mode-line-mouse-map
                                         'mouse-1 #'menu-bar-read-mail))))
         (unless (memq 'eaalm-mail-unread-string global-mode-string)
+          ;; A list that starts with a symbol is a conditional construct,
+          ;; shown as *invalid*, so an empty one gets a string first.
           (setq global-mode-string
-                (append global-mode-string '(eaalm-mail-unread-string))))
+                (append (or global-mode-string '(""))
+                        (list 'eaalm-mail-unread-string))))
         (force-mode-line-update t)
         (when (and eaalm-mail-notify-flag (> count (or before 0)))
           (eaalm-mail-notify (format "%d unread" count))))))
