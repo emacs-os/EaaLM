@@ -388,8 +388,11 @@ counted again whenever the review screen changes it."
   (setq global-mode-string
         (delq 'outbox-review-count-string global-mode-string))
   (when outbox-review-count-mode
+    ;; An empty list gets a string first: one that starts with a symbol
+    ;; is a conditional construct, shown as *invalid*.
     (setq global-mode-string
-          (append global-mode-string '(outbox-review-count-string)))
+          (append (or global-mode-string '(""))
+                  (list 'outbox-review-count-string)))
     (when outbox-review-directory
       (setq outbox-review--count-watch
             (ignore-errors
